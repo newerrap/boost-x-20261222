@@ -10,6 +10,8 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync, chmodSync } from "n
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Baseline rule: engagement gains on these posts are counted only from this entry check onward.
+
 // --- locate POSTS.json next to this script -------------------------------
 const HERE = dirname(fileURLToPath(import.meta.url));
 const POSTS_PATH = join(HERE, "POSTS.json");
@@ -69,6 +71,8 @@ lines.push("Scoring: score = sum over these posts of");
 lines.push("  likes + 2*reposts + 2*quotes");
 lines.push("Only gains measured AFTER the entry baseline count;");
 lines.push("view counts are used only to break ties.");
+lines.push("");
+lines.push(`${posts.length} posts by @${handle} — baseline locked at entry check.`);
 
 const report = lines.join("\n");
 console.log(report);
